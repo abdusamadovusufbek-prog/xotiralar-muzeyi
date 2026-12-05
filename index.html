@@ -227,6 +227,7 @@ const PHOTOS = [
   { src: 'photos/16.jpg', title: 'Кӯчаи қадимӣ' },
   { src: 'photos/17.jpg', title: 'Дар зинапоя' },
   { src: 'photos/18.jpg', title: 'Сиёҳу сафед' },
+  { src: 'photos/19.jpg', title: 'Чашмони сиёҳ' },
   { src: 'photos/02.jpg', title: 'Ғуруби тиллоӣ', note: 'Мо якҷоя.', wall: 'end' },
 ];
 
@@ -300,6 +301,16 @@ Toki yetay sen yashagan makonga.`,
 Kunlar oʻtdi rangsiz, mazmunsiz, sassiz.
 Sen kelding-u, rangga toʻldi hayotim —
 Endi bir kun yashay olmayman sensiz.`,
+  'photos/19.jpg': `Koʻzlaring — tun osmonida ikki yulduz,
+Ularga boqib unutaman kecha-kunduz.
+Sochlaringni tarar tonggi mayin shamol,
+Har tolasi — ipak, har tolasi — visol.
+Chehrang — bahor guli, yuzing — tonggi nur,
+Seni koʻrgan koʻngilda uygʻonar surur.
+Tabassuming — asaldan ham shirinroq,
+Soʻzlaring — qalbimda eng issiq chiroq.
+Bu xotiralar uyida sen — eng goʻzal surat,
+Seni sevmoq — menga eng ulugʻ davlat.`,
   'photos/02.jpg': `Oltin quyosh botar ekan osmonda,
 Ikkimiz bir boʻlib turdik shu onda.
 Sening koʻzing — mening yoʻlim chirogʻi,
@@ -558,7 +569,7 @@ function poemTexture(poem, title) {
     const lines = poem.split('\n');
     let size = 72;
     const fit = () => { g.font = `italic 600 ${size}px "Cormorant Garamond", Georgia, serif`; return Math.max(...lines.map((l) => g.measureText(l).width)); };
-    while (fit() > w - 100 && size > 30) size -= 2;
+    while ((fit() > w - 100 || size * 1.45 * lines.length > h - 230) && size > 30) size -= 2;
     g.fillStyle = '#fff1e6';
     g.shadowColor = 'rgba(20, 0, 8, 0.85)';
     g.shadowBlur = 10;
